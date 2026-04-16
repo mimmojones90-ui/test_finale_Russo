@@ -1,24 +1,20 @@
-/* Rendiamo il titolo più grande e carino */
-header h1 {
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+/* Colori per i tipi di operazione */
+.testo-uscita { color: #dc3545; font-weight: bold; } /* Rosso */
+.testo-entrata { color: #198754; font-weight: bold; } /* Verde */
+
+header {
+    background: linear-gradient(45deg, #2c3e50, #000000);
 }
 
-/* Quando passiamo il mouse sopra una riga della tabella, cambia colore */
-tbody tr:hover {
-    background-color: #beebc7;
-    transition: 0.3s;
-}
-
-/* Diamo un bordo arrotondato alle nostre card */
 .card {
-    border-radius: 15px;
-    border: none;
+    border-radius: 12px;
 }
 
-/* Colore speciale per il tasto elimina */
-.btn-delete {
-    color: red;
-    cursor: pointer;
+.table th {
+    background-color: #f8f9fa;
+}
+
+/* Effetto hover per le righe della tabella */
+tbody tr:hover {
+    background-color: #fdfdfe;
 }

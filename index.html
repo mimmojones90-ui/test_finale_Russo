@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La Mia Dashboard Spese</title>
+    <title>Gestore Entrate e Uscite</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-light">
 
-    <header class="bg-primary text-white text-center py-4 mb-4">
-        <h1>💰 Gestione Spese Personali</h1>
+    <header class="bg-dark text-white text-center py-4 mb-4">
+        <h1>💰 Bilancio Personale</h1>
     </header>
 
     <main class="container">
@@ -18,23 +18,32 @@
             <section class="col-md-4 mb-4">
                 <div class="card shadow">
                     <div class="card-body">
-                        <h3 class="card-title">Aggiungi Spesa</h3>
-                        <form id="form-spesa">
+                        <h3 id="form-title">Aggiungi Operazione</h3>
+                        <form id="form-transazione">
+                            <input type="hidden" id="edit-index" value="-1">
+                            
                             <div class="mb-3">
-                                <label class="form-label">Cosa hai comprato? (Descrizione)</label>
+                                <label class="form-label">Tipo</label>
+                                <select id="tipo" class="form-select">
+                                    <option value="Uscita">Uscita (Spesa)</option>
+                                    <option value="Entrata">Entrata (Guadagno)</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Descrizione</label>
                                 <input type="text" id="descrizione" class="form-control" required>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Quanto hai speso? (Importo)</label>
+                                <label class="form-label">Importo (€)</label>
                                 <input type="number" id="importo" class="form-control" step="0.01" min="0.01" required>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Categoria</label>
                                 <select id="categoria" class="form-select" required>
+                                    <option value="Lavoro">Lavoro (Entrata)</option>
                                     <option value="Cibo">Cibo</option>
                                     <option value="Trasporti">Trasporti</option>
-                                    <option value="Casa">Casa</option>
-                                    <option value="Tempo libero">Tempo libero</option>
+                                    <option value="Svago">Svago</option>
                                     <option value="Salute">Salute</option>
                                     <option value="Altro">Altro</option>
                                 </select>
@@ -43,40 +52,55 @@
                                 <label class="form-label">Data</label>
                                 <input type="date" id="data" class="form-control" required>
                             </div>
-                            <button type="submit" class="btn btn-success w-100">Aggiungi</button>
+                            <button type="submit" id="btn-salva" class="btn btn-primary w-100">Salva</button>
+                            <button type="button" id="btn-annulla" class="btn btn-secondary w-100 mt-2 d-none" onclick="resetForm()">Annulla Modifica</button>
                         </form>
                     </div>
                 </div>
             </section>
 
             <section class="col-md-8">
+                <div class="card mb-4 p-3 shadow-sm">
+                    <h5>Filtra per Categoria</h5>
+                    <select id="filtro-categoria" class="form-select" onchange="disegnaLista()">
+                        <option value="Tutte">Mostra Tutte</option>
+                        <option value="Cibo">Cibo</option>
+                        <option value="Trasporti">Trasporti</option>
+                        <option value="Lavoro">Lavoro</option>
+                        <option value="Svago">Svago</option>
+                        <option value="Salute">Salute</option>
+                        <option value="Altro">Altro</option>
+                    </select>
+                </div>
+
                 <div class="row mb-4 text-center">
-                    <div class="col-6">
-                        <div class="card p-3 border-primary">
-                            <h5>Totale: <span id="totale-speso">0</span> €</h5>
+                    <div class="col-md-6">
+                        <div class="card p-3 bg-white border-success">
+                            <h6>Saldo Totale</h6>
+                            <h4 id="totale-bilancio">0.00 €</h4>
                         </div>
                     </div>
-                    <div class="col-6">
-                        <div class="card p-3 border-info">
-                            <h5>Numero Spese: <span id="numero-spese">0</span></h5>
+                    <div class="col-md-6">
+                        <div class="card p-3 bg-white border-secondary">
+                            <h6>Operazioni Totali</h6>
+                            <h4 id="numero-operazioni">0</h4>
                         </div>
                     </div>
                 </div>
 
                 <div class="card shadow">
                     <div class="card-body">
-                        <h3>Le mie spese</h3>
-                        <table class="table">
+                        <table class="table align-middle">
                             <thead>
                                 <tr>
                                     <th>Data</th>
                                     <th>Cosa</th>
                                     <th>Categoria</th>
-                                    <th>Soldi</th>
+                                    <th>Importo</th>
                                     <th>Azioni</th>
                                 </tr>
                             </thead>
-                            <tbody id="lista-spese">
+                            <tbody id="lista-transazioni">
                                 </tbody>
                         </table>
                     </div>
