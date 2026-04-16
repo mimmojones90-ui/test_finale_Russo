@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Mia Dashboard Spese</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+    <header class="bg-primary text-white text-center py-4 mb-4">
+        <h1>💰 Gestione Spese Personali</h1>
+    </header>
+
+    <main class="container">
+        <div class="row">
+            <section class="col-md-4 mb-4">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h3 class="card-title">Aggiungi Spesa</h3>
+                        <form id="form-spesa">
+                            <div class="mb-3">
+                                <label class="form-label">Cosa hai comprato? (Descrizione)</label>
+                                <input type="text" id="descrizione" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Quanto hai speso? (Importo)</label>
+                                <input type="number" id="importo" class="form-control" step="0.01" min="0.01" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Categoria</label>
+                                <select id="categoria" class="form-select" required>
+                                    <option value="Cibo">Cibo</option>
+                                    <option value="Trasporti">Trasporti</option>
+                                    <option value="Casa">Casa</option>
+                                    <option value="Tempo libero">Tempo libero</option>
+                                    <option value="Salute">Salute</option>
+                                    <option value="Altro">Altro</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Data</label>
+                                <input type="date" id="data" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Aggiungi</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section class="col-md-8">
+                <div class="row mb-4 text-center">
+                    <div class="col-6">
+                        <div class="card p-3 border-primary">
+                            <h5>Totale: <span id="totale-speso">0</span> €</h5>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card p-3 border-info">
+                            <h5>Numero Spese: <span id="numero-spese">0</span></h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h3>Le mie spese</h3>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Cosa</th>
+                                    <th>Categoria</th>
+                                    <th>Soldi</th>
+                                    <th>Azioni</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-spese">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
